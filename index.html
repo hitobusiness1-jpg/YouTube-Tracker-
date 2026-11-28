@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Трекер Shorts">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700;800&family=Press+Start+2P&display=swap">
 <script>try{var s=JSON.parse(localStorage.getItem("shorts-tracker-v3"))||{},d=document.documentElement,m=s.mode||"auto";var tm=({ocean:"gemini",mint:"gpt",sunset:"claude"})[s.theme]||s.theme;if(s.shine!==false)d.classList.add("fxon");if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)d.classList.add("fxlow");d.dataset.theme=["gemini","youtube","gpt","claude"].indexOf(tm)<0?"gemini":tm;d.dataset.mode=m=="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):m=="dark"?"dark":"light"}catch(e){}</script><style>
 :root{--bg:#F4F1EA;--card:#fff;--ink:#121826;--mut:#4A5163;--line:#E4DFD3;--acc:#0B6B6A;--accInk:#fff;--yel:#FFD23F;--red:#C42416;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151F;--card:#1A2130;--ink:#F1EEE6;--mut:#A9B0C0;--line:#2B3447;--acc:#5CC8C5;--accInk:#10151F;--red:#FF7A6B;color-scheme:dark}}
@@ -280,6 +280,47 @@ input,select{min-width:0;max-width:100%}
 @media (max-width:359px){.tab{font-size:9.5px;letter-spacing:-.02em}.tabs{padding:6px 2px 2px}.pg{padding:8px 10px 14px}.app>.top{padding:12px 12px 6px}.card{padding:14px}}
 .toast{border-radius:22px;max-height:40vh;overflow:hidden}
 @media (max-height:480px){.app>.top{padding:6px 16px 2px}.app>.top .lab{display:none}.tab{min-height:44px;gap:1px}.tab .ti{height:24px}.tabs{padding:2px 6px 0}.pg{padding-top:6px}}
+
+/* ===== свайп по нижней панели ===== */
+.tabs{touch-action:pan-y}
+#pager.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+/* ===== пиксельная игра ===== */
+.pxg{--pf:'Press Start 2P','Courier New',monospace;border-radius:0!important;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--acc);background:var(--card);gap:14px;margin-right:6px}
+.pxg h2{font-family:var(--pf);font-size:12px;line-height:1.5;letter-spacing:0}
+.pxg .sub{font-family:Manrope,system-ui,sans-serif}
+.px-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.px-m{font:400 8px/1.6 var(--pf);color:var(--mut)}
+.px-note{border:3px solid var(--ink);background:var(--bg);padding:8px 10px;font:700 13px/1.4 Manrope,system-ui,sans-serif;cursor:pointer}
+.px-st{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.px-st{grid-template-columns:repeat(4,1fr)}}
+.px-st>div{background:var(--bg);border:3px solid var(--ink);padding:8px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.px-st small{font:400 7px/1.2 var(--pf);color:var(--mut)}
+.px-st b{font:400 11px/1.2 var(--pf);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.px-coin{display:inline-block;flex:none;width:10px;height:10px;background:#FFD23F;box-shadow:inset -2px -2px 0 #D49A00,inset 2px 2px 0 #FFF3A6;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.px-sc{position:relative;border:3px solid var(--ink);background:#000;line-height:0;overflow:hidden}
+.px-sc canvas{display:block;width:100%;height:auto;aspect-ratio:160/118;image-rendering:crisp-edges;image-rendering:pixelated}
+.px-sc{container-type:inline-size}.px-nk{position:absolute;inset:0;pointer-events:none}.px-nk span{position:absolute;transform:translateX(-50%);font:800 max(5.5px,2.1cqw)/1 Manrope,system-ui,sans-serif;color:#fff;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000;white-space:nowrap;display:none}
+.px-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.px-fx b{position:absolute;font:400 9px/1 var(--pf);color:#FFD23F;text-shadow:2px 2px 0 #000;white-space:nowrap;animation:pxfl .9s steps(7) forwards}
+@keyframes pxfl{to{transform:translateY(-34px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.px-fx b{animation-duration:.01s}}
+.px-bar{display:flex;flex-direction:column;gap:7px;font:400 9px/1.4 var(--pf)}
+.px-bar>div:first-child{display:flex;justify-content:space-between;gap:8px}
+.px-pb{height:22px;border:3px solid var(--ink);background:var(--bg);padding:2px}
+.px-pb i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,color-mix(in srgb,var(--acc) 65%,#000) 8px 10px)}
+.pxg button{font-family:var(--pf);font-weight:400;border-radius:0;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:var(--acc)!important;background-image:none!important;color:var(--accInk);transition:none;margin-bottom:4px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pxg button:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+.pxg button:disabled{background:var(--line)!important;color:var(--mut);border-color:var(--mut);box-shadow:0 4px 0 var(--mut)}
+html.fxon .pxg button::after,html.fxon:not(.lite) .pxg button::after{display:none!important}
+.pxg button.ghost{background:transparent!important;color:var(--mut);box-shadow:none;border:3px solid var(--line);font-size:8px;min-height:36px;margin:0}
+.pxg button.ghost:active{transform:none}
+.px-big{width:100%;min-height:68px;font-size:14px;user-select:none;-webkit-user-select:none}
+.px-list{display:flex;flex-direction:column;gap:10px}
+.px-it{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:3px solid var(--ink);background:var(--bg);padding:9px 10px}
+.px-it .t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.px-it b{font:400 10px/1.4 var(--pf)}.px-it em{font-style:normal;color:var(--acc)}
+.px-it .d{font:600 12px/1.3 Manrope,system-ui,sans-serif;color:var(--mut)}
+.px-it button{min-height:42px;font-size:10px;padding:0 12px;display:flex;align-items:center;gap:6px;margin:0 0 4px}
 </style></head><body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="fx" aria-hidden="true"></canvas><div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -311,7 +352,7 @@ input,select{min-width:0;max-width:100%}
 </section><section class="pg" id="p3"><div class="r2"><div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Награды</h2><span class="sub" id="achn"></span></div><div class="ach" id="ach"></div></div>
 <div class="card"><h2>Призы за ролики</h2><div class="sub" id="pnx"></div><div id="prz"></div><div class="form"><label>Новый приз<input type="text" id="pn" maxlength="60" placeholder="Например, пицца"></label><label>За сколько роликов<input type="number" id="pa" min="1" inputmode="numeric" value="10"></label><button id="padd">Добавить</button></div></div></div>
 </section><section class="pg" id="p4"><div class="card"><h2>Мои цели</h2><div class="sub" id="gsub"></div><div id="goals"></div><div class="form"><label>Название<input type="text" id="gn" maxlength="60" placeholder="Например, ноутбук"></label><label>Цена<input type="number" id="gp" min="0" inputmode="decimal" placeholder="0"></label><label>Дата<input type="date" id="gd"></label><button id="gadd">Добавить цель</button></div><div class="sub">Цена вводится в выбранной сейчас валюте и дальше пересчитывается по курсу. Срок самой дальней цели задаёт нужный темп.</div></div>
-</section><section class="pg" id="p5"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Мои каналы</h2><button class="ghost" id="cref">Обновить</button></div><div id="chl"></div><div class="form"><label>Канал: @имя, ссылка или ID<input type="text" id="cq" placeholder="@mychannel" autocomplete="off"></label><label>Ключ API<select id="ck"></select></label><button id="cadd">Добавить канал</button><button class="ghost" id="nettest" type="button">Проверить связь с YouTube</button></div><div class="sub" id="cst" role="status" aria-live="polite"></div></div>
+<div class="card pxg" id="pxg"><div class="px-h"><h2>Пиксельный монтаж</h2><button class="ghost" id="pxrs" type="button">Сброс</button></div><div class="sub">Кликай и монтируй ролики, канал растёт, монеты капают. Трать их на шортсеров: они будут кликать за тебя.</div><div class="px-note" id="pxnt" hidden></div><div class="px-st"><div><small>МОНЕТЫ</small><b><i class="px-coin"></i><span id="pxc">0</span></b></div><div><small>ПОДПИСЧИКИ</small><b id="pxs">0</b></div><div><small>ПРОСМОТРЫ</small><b id="pxv">0</b></div><div><small>РОЛИКИ</small><b id="pxn">0</b></div></div><div class="px-sc"><canvas id="pxcv" width="160" height="118" role="img" aria-label="Пиксельная сцена: монтажёр и шортсеры"></canvas><div class="px-nk" id="pxnk"></div><div class="px-fx" id="pxfx"></div></div><div class="px-bar"><div><span id="pxt">Новичок</span><span id="pxp">0 / 10</span></div><div class="px-pb"><i id="pxf"></i></div></div><button class="px-big" id="pxcl" type="button">МОНТИРОВАТЬ</button><div class="px-h"><h2>Шортсеры</h2><span class="px-m" id="pxcp">0 очк/с</span></div><div class="px-list" id="pxsh"></div><h2>Улучшения</h2><div class="px-list" id="pxup"></div><div class="sub" id="pxmn"></div></div></section><section class="pg" id="p5"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Мои каналы</h2><button class="ghost" id="cref">Обновить</button></div><div id="chl"></div><div class="form"><label>Канал: @имя, ссылка или ID<input type="text" id="cq" placeholder="@mychannel" autocomplete="off"></label><label>Ключ API<select id="ck"></select></label><button id="cadd">Добавить канал</button><button class="ghost" id="nettest" type="button">Проверить связь с YouTube</button></div><div class="sub" id="cst" role="status" aria-live="polite"></div></div>
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>API-ключи</h2><button class="ghost qh" id="khelp" aria-label="Где взять ключ API" aria-expanded="false">?</button></div><div class="help" id="kh" hidden><ol><li>Открой <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> и войди в аккаунт Google.</li><li>Создай проект: выбор проекта вверху, затем «Новый проект».</li><li>«APIs &amp; Services» → «Library», найди «YouTube Data API v3» и нажми «Enable».</li><li>«Credentials» → «Create credentials» → «API key».</li><li>Скопируй ключ (он начинается с AIza) и вставь сюда. Лучше ограничить его: «Restrict key» → только YouTube Data API v3.</li></ol><div class="sub">Бесплатной квоты 10 000 единиц в день хватает: проверка канала стоит 1 единицу.</div></div><div id="kl"></div><div class="form"><label>Название<input type="text" id="kn" maxlength="30" placeholder="Основной"></label><label>YouTube Data API ключ<input type="password" id="key" autocomplete="off" placeholder="AIza..."></label><button id="kadd">Сохранить ключ</button></div><div class="sub">Ключи хранятся только в этом браузере и не блокируются. В резервную копию не попадают. Для каждого канала можно выбрать свой ключ.</div></div>
 </section><section class="pg" id="p6"><div class="card"><h2>Валюта и доход</h2><div class="form"><label>Валюта<select id="cur"><option value="RUB">₽ Рубли</option><option value="USD">$ Доллары</option><option value="KZT">₸ Тенге</option></select></label><label>CPM за 1000 просмотров<input type="number" id="cpm" step="any" min="0" inputmode="decimal"></label><label>Валюта CPM<select id="cpmcur"><option value="RUB">₽ Рубли</option><option value="USD">$ Доллары</option><option value="KZT">₸ Тенге</option></select></label><label>Роликов в день (план)<input type="number" id="daily" min="1" inputmode="numeric"></label></div><label class="chk"><input type="checkbox" id="auto">Обновлять курс автоматически</label><div class="form"><label>₽ за 1 $<input type="number" id="fr" step="0.01" min="0.01"></label><label>₸ за 1 $<input type="number" id="fk" step="0.01" min="0.01"></label><button class="ghost" id="fxb">Обновить курс</button></div><div class="sub" id="fxs"></div></div>
 <div class="card"><h2>Производительность</h2><label class="chk"><input type="checkbox" id="livechk" checked>Обновлять просмотры каждые 3 секунды (пока приложение открыто)</label><label class="chk"><input type="checkbox" id="shine" checked>Эффекты и переливы</label><label class="chk"><input type="checkbox" id="lite">Лёгкий режим для слабых устройств: без теней и анимаций</label><div class="sub">Тема и ночной режим переключаются кнопками в шапке.</div></div>
@@ -743,4 +784,144 @@ $('nettest').onclick=async()=>{const b=$('nettest');b.disabled=true;CS('Пров
  const a=await chk('YouTube','https://www.googleapis.com/discovery/v1/apis?name=youtube&fields=kind'),f=await chk('Курсы валют','https://open.er-api.com/v6/latest/USD');
  CS(out.join(' · ')+(a?'':'. Если у YouTube нет ответа: выключи VPN и блокировщик, отключи Private DNS и открой файл прямо в Chrome, а не в просмотрщике.'),!a);b.disabled=false};
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('fxp',document.hidden));
+
+/* ===== свайп вкладок: по нижней панели и мышью по странице ===== */
+(function(){
+ const tbEl=$('tabs');let sx=0,sy=0,st=0,ok=false,sw=0;
+ tbEl.addEventListener('touchstart',e=>{if(e.touches.length!==1){ok=false;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();ok=true},{passive:true});
+ tbEl.addEventListener('touchcancel',()=>{ok=false},{passive:true});
+ tbEl.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-st<900){const n=Math.max(0,Math.min(6,AI+(dx<0?1:-1)));if(n!==AI){jump(n);sw=Date.now()}}},{passive:true});
+ tbEl.addEventListener('click',e=>{if(Date.now()-sw<450){e.stopPropagation();e.preventDefault()}},true);
+ const p=$('pager');let d=null,dragged=0;
+ p.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('input,select,textarea,button,a,label,canvas,svg,.twrap,[role=button]'))return;d={x:e.clientX,s:p.scrollLeft,m:false,i:Math.max(0,Math.round(p.scrollLeft/p.clientWidth))}});
+ p.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(!d.m&&Math.abs(dx)>8){d.m=true;p.style.scrollSnapType='none';p.classList.add('drag');try{p.setPointerCapture(e.pointerId)}catch(_){}getSelection().removeAllRanges()}if(d.m)p.scrollLeft=d.s-dx});
+ const up=e=>{if(!d)return;const q=d;d=null;if(!q.m)return;dragged=Date.now();p.classList.remove('drag');p.style.scrollSnapType='';const dx=e.clientX-q.x;let i=q.i;if(Math.abs(dx)>Math.min(70,p.clientWidth*.15))i+=dx<0?1:-1;jump(Math.max(0,Math.min(6,i)))};
+ p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up);
+ p.addEventListener('click',e=>{if(Date.now()-dragged<300){e.stopPropagation();e.preventDefault()}},true);
+})();
+
+/* ===== мини-игра «Пиксельный монтаж» ===== */
+(function(){
+ const GK='shorts-tracker-game-v1';
+ const SH=[{id:'st',n:'Стажёр',d:'Тыкает по клавишам',r:.4,c:15,max:12},{id:'sh',n:'Шортсер',d:'Монтирует по ночам',r:2,c:150,max:16},{id:'sd',n:'Студия',d:'Супер игровой ПК с RGB',r:10,c:1500,max:12},{id:'ai',n:'Нейромонтаж',d:'Только r0gas, h1to01, m1lstone и dacha24: два монитора и Claude AI',r:60,c:30000,max:4}];
+ const UP=[{id:'hk',n:'Хоткеи',d:'+1 к силе клика',c:30,g:1.7},{id:'pv',n:'Превью',d:'+25% монет за ролик',c:80,g:2.1},{id:'al',n:'Алгоритм',d:'+20% подписчиков за ролик',c:150,g:2.3},{id:'sp',n:'Железо',d:'+20% к скорости всех шортсеров',c:250,g:2.4}];
+ const TIER=[[0,'Новичок'],[30,'Любитель'],[150,'Блогер'],[1000,'Бронзовая кнопка'],[10000,'Серебряная кнопка'],[100000,'Золотая кнопка'],[1000000,'Алмазная кнопка']];
+ const MEDAL=['#5b6275','#8a8f9e','#4fb36b','#cd7f32','#c0c6d4','#ffd23f','#7ee8ff'];
+ const SHIRT=[null,'#e62117','#ffd23f','#9b6bff'],HAIR=['#3b2a20','#1d1d1d','#c0792b','#d9d9d9'];
+ const def=()=>({gv:2,c:0,s:0,v:0,n:0,p:0,sh:{st:0,sh:0,sd:0,ai:0},up:{hk:0,pv:0,al:0,sp:0},ts:Date.now()});let reb=false;
+ let g=def();
+ try{const j=JSON.parse(localStorage.getItem(GK));if(j&&typeof j==='object'&&j.gv!==2)reb=true;if(j&&typeof j==='object'&&j.gv===2){const nn=(v,f)=>Number.isFinite(+v)&&+v>=0?+v:f;g.c=nn(j.c,0);g.s=nn(j.s,0);g.v=nn(j.v,0);g.n=nn(j.n,0);g.p=nn(j.p,0);g.ts=nn(j.ts,Date.now());SH.forEach(x=>g.sh[x.id]=Math.min(x.max||1e9,Math.floor(nn(j.sh&&j.sh[x.id],0))));UP.forEach(x=>g.up[x.id]=Math.floor(nn(j.up&&j.up[x.id],0)))}}catch(e){}
+ const save=()=>{try{g.ts=Date.now();localStorage.setItem(GK,JSON.stringify(g))}catch(e){}};
+ const need=()=>10+Math.floor(g.n*1.2),power=()=>1+g.up.hk,cps=()=>SH.reduce((a,x)=>a+g.sh[x.id]*x.r,0)*(1+.2*g.up.sp);
+ const price=x=>Math.ceil(x.c*Math.pow(1.15,g.sh[x.id])),uprice=x=>Math.ceil(x.c*Math.pow(x.g,g.up[x.id]));
+ const gf=n=>{n=Math.floor(n);if(n<1e4)return n.toLocaleString('ru-RU');const u=['K','M','B','T'];let i=-1,x=n;while(x>=1000&&i<3){x/=1000;i++}return (+x.toFixed(x<100?1:0))+u[i]};
+ const tier=()=>{let t=0;TIER.forEach((x,i)=>{if(g.s>=x[0])t=i});return t};
+ function publish(){const vw=Math.round((12+g.s*1.8)*(.7+Math.random()*.6)),ns=Math.max(1,Math.round(.32*Math.sqrt(g.s+4)*(1+.2*g.up.al))),co=Math.round((3+.8*Math.sqrt(g.s))*(1+.25*g.up.pv));g.v+=vw;g.s+=ns;g.c+=co;g.n++;return{vw,ns,co}}
+ function work(pts){g.p+=pts;let k=0,co=0,ns=0;while(g.p>=need()&&k<5000){g.p-=need();const r=publish();co+=r.co;ns+=r.ns;k++}if(k>=5000)g.p=0;return{k,co,ns}}
+ const $x=id=>document.getElementById(id);
+ const cv=$x('pxcv');if(!cv)return;const cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
+ let nt=0;const note=m=>{const e=$x('pxnt');e.textContent=m;e.hidden=false;clearTimeout(nt);nt=setTimeout(()=>{e.hidden=true},12000)};$x('pxnt').onclick=()=>{$x('pxnt').hidden=true};
+ let H=118,fr=0,hitT=0,flash=0,last=Date.now(),lastSave=0,lastFx=0,shR=[],upR=[];
+ /* --- частицы --- */
+ function pop(txt,lx,ly){if(RM)return;const box=$x('pxfx');while(box.children.length>9)box.firstChild.remove();const b=document.createElement('b');b.textContent=txt;b.style.left=lx+'%';b.style.top=ly+'%';b.addEventListener('animationend',()=>b.remove());box.append(b)}
+ /* --- клик --- */
+ function hit(){const r=work(power());hitT=3;if(r.k){flash=4;pop('+'+gf(r.co),22+Math.random()*10,20);pop('РОЛИК ВЫШЕЛ!',48,12)}else pop('+'+power(),24+Math.random()*16,34+Math.random()*8);ui();if(Date.now()-lastSave>2500){save();lastSave=Date.now()}}
+ const bt=$x('pxcl');bt.onclick=hit;
+ /* --- магазин --- */
+ function buildShop(){
+  const mk=(box,arr,fnPrice,fnCount,onBuy,rf)=>{arr.forEach(x=>{const row=el('div','px-it'),t=el('div','t'),h=document.createElement('b'),nm=document.createTextNode(x.n+' '),cn=el('em','');h.append(nm,cn);t.append(h,el('span','d',x.d));const b=document.createElement('button');b.type='button';b.innerHTML='<i class="px-coin"></i><span></span>';b.onclick=()=>onBuy(x);row.append(t,b);box.append(row);rf.push({x,cn,b,pr:b.lastChild,dd:t.lastChild})})};
+  mk($x('pxsh'),SH,price,x=>g.sh[x.id],x=>{if(x.max&&g.sh[x.id]>=x.max)return;const p=price(x);if(g.c>=p){g.c-=p;g.sh[x.id]++;save();ui()}},shR);
+  mk($x('pxup'),UP,uprice,x=>g.up[x.id],x=>{const p=uprice(x);if(g.c>=p){g.c-=p;g.up[x.id]++;save();ui()}},upR);
+ }
+ buildShop();
+ let rst=0;const rb=$x('pxrs');rb.onclick=()=>{if(!rst){rb.textContent='Точно?';rst=setTimeout(()=>{rst=0;rb.textContent='Сброс'},3000)}else{clearTimeout(rst);rst=0;rb.textContent='Сброс';g=def();save();ui();note('Игра сброшена, начинаем с нуля.')}};
+ /* --- интерфейс --- */
+ function ui(){
+  const n=need(),t=tier(),nx=TIER[t+1];
+  $x('pxc').textContent=gf(g.c);$x('pxs').textContent=gf(g.s);$x('pxv').textContent=gf(g.v);$x('pxn').textContent=gf(g.n);
+  $x('pxt').textContent=TIER[t][1];$x('pxp').textContent=Math.floor(g.p)+' / '+n;$x('pxf').style.width=Math.min(100,g.p/n*100)+'%';
+  bt.textContent='МОНТИРОВАТЬ +'+power();
+  const sc=SH.reduce((a,x)=>a+g.sh[x.id],0),cp=cps();$x('pxcp').textContent=cp>0?'авто: '+(+cp.toFixed(1))+' очк/с · '+sc+' шт':'авто: 0 очк/с';
+  shR.forEach(r=>{const p=price(r.x),mx=r.x.max&&g.sh[r.x.id]>=r.x.max;r.cn.textContent='×'+g.sh[r.x.id]+(r.x.max?'/'+r.x.max:'');r.pr.textContent=mx?'МАКС':gf(p);r.b.disabled=mx||g.c<p;r.dd.textContent=r.x.d+' · +'+r.x.r+'/с'});
+  upR.forEach(r=>{const p=uprice(r.x);r.cn.textContent='ур. '+g.up[r.x.id];r.pr.textContent=gf(p);r.b.disabled=g.c<p});
+  $x('pxmn').textContent=nx?'До ранга «'+nx[1]+'» осталось '+gf(nx[0]-g.s)+' '+pl(nx[0]-g.s,'подписчик','подписчика','подписчиков')+'.':'Ты получил все ранги. Ты легенда Shorts!';
+ }
+ /* --- рисование --- */
+ let PL=null,plT=0;
+ function pal(){const now=performance.now();if(PL&&now-plT<1000)return PL;const cs=getComputedStyle(document.documentElement),q=(n,f)=>cs.getPropertyValue(n).trim()||f;PL={wall:q('--srf2',q('--bg','#eeeeee')),ink:q('--ink','#111111'),acc:q('--acc','#4B7BEC'),card:q('--card','#ffffff'),line:q('--line','#dddddd'),dark:document.documentElement.dataset.mode==='dark'};plT=now;return PL}
+ function sh(c,a){const m=/^#([0-9a-f]{6})$/i.exec(c);if(!m)return c;const v=parseInt(m[1],16);let r=v>>16,gg=(v>>8)&255,b=v&255;const f=z=>Math.max(0,Math.min(255,Math.round(a<0?z*(1+a):z+(255-z)*a)));return'#'+[f(r),f(gg),f(b)].map(z=>z.toString(16).padStart(2,'0')).join('')}
+ const R=(c,a,b,w,h)=>{cx.fillStyle=c;cx.fillRect(a,b,w,h)};
+ const PERS=['.HHHHH.','HHHHHHH','HSSSSSH','SSESESS','.SSSSS.','.CCCCC.','CCCCCCC','.CCCCC.','.P...P.','.B...B.'];
+ function spr(rows,pl_,ox,oy,max){const n=max||rows.length;for(let r=0;r<n;r++){const s=rows[r];for(let c=0;c<s.length;c++){const k=s[c];if(k!=='.'){cx.fillStyle=pl_[k];cx.fillRect(ox+c,oy+r,1,1)}}}}
+ const NICK=['r0gas','h1to01','m1lstone','mallon','danek.bounce','blin24','shmipi','KMN','redovskyo','sorbon','piece.anime','moniko','KrimoFilm','DMN','Риг','Пиг','РОГАС','dacha24','RMyt','ClaudeAI','Sorbon','(не коля)','твинк в тг','monkino','Эдисон нарезки'],nkE=[],NPOOL=NICK.filter(n=>n!=='r0gas'&&n!=='h1to01'&&n!=='m1lstone'&&n!=='dacha24'),NAI=['r0gas','h1to01','m1lstone','dacha24'],nickFor=(ti,k)=>ti===3?NAI[k%4]:NPOOL[([7,12,0][ti]+k)%NPOOL.length];
+ for(let i=0;i<60;i++){const e=document.createElement('span');$x('pxnk').append(e);nkE.push(e)}
+ let nkS='';
+ function nicks(a){const k=a.join('|');if(k===nkS)return;nkS=k;nkE.forEach((e,i)=>{if(i<a.length){e.textContent=a[i][0];e.style.fontSize=a[i][0].length>9?'max(4.8px,'+(2.1*9/a[i][0].length).toFixed(2)+'cqw)':'';e.style.left=a[i][1]+'%';e.style.top=a[i][2]+'%';e.style.display='block'}else e.style.display='none'})}
+ function draw(){
+  const L=[];for(let ti=SH.length-1;ti>=0;ti--){for(let k=0;k<g.sh[SH[ti].id]&&L.length<60;k++)L.push([ti,k])}
+  const nh=62+(Math.max(3,Math.ceil(L.length/8))-1)*15+12;if(nh!==H){H=nh;cv.height=H;cv.style.aspectRatio='160/'+H;cx.imageSmoothingEnabled=false;nkS=''}
+  const P=pal(),pr=Math.min(1,g.p/need()),t=tier();
+  /* стена и пол */
+  R(P.wall,0,0,160,62);R(sh(P.wall,-.14),0,59,160,3);R(P.line,0,62,160,H-62);R(sh(P.line,-.14),0,62,160,2);
+  for(let i=0;70+i*7<H;i++)R(sh(P.line,-.07),0,70+i*7,160,1);
+  /* постер */
+  R(P.ink,8,8,18,13);R('#e62117',9,9,16,11);for(let c=0;c<4;c++)R('#fff',14+c,11+c,1,7-2*c);
+  /* окно */
+  R(P.ink,122,6,30,22);R(P.dark?'#1b2340':'#8fd3ff',124,8,26,18);
+  if(P.dark){R('#fff',128,11,1,1);R('#fff',134,20,1,1);R('#fff',146,13,1,1);R('#e8ecff',142,10,4,4)}else{R('#FFD23F',142,10,4,4);R('#fff',127,19,7,2);R('#fff',129,17,4,2)}
+  R(P.ink,136,8,2,18);R(P.ink,124,16,26,2);
+  /* стол и монитор */
+  R('#6b4228',18,58,3,12);R('#6b4228',93,58,3,12);R('#8a5a3b',14,54,86,4);R('#6b4228',14,58,86,1);
+  R(P.ink,30,22,52,28);R('#0e131c',32,24,48,24);R('#2a2f3a',54,50,4,4);
+  R(flash>0?'#7CFFB2':'#1d2a44',34,26,20,10);const ic=flash>0?'#0e131c':'#fff';R(ic,42,28,1,6);R(ic,43,29,1,4);R(ic,44,30,1,2);
+  R('#3a4766',57,27,18,2);R('#3a4766',57,31,12,2);R('#3a4766',57,35,16,1);
+  const cols=[P.acc,'#FFD23F','#e62117'];
+  for(let i=0;i<3;i++){const y=39+i*3,s=i*4;R('#222b3c',34,y,44,2);const w=Math.floor((44-s)*pr);if(w>0)R(cols[i],34+s,y,w,2)}
+  if(fr%6<4)R('#fff',34+Math.floor(44*pr),37,1,11);
+  R('#2a2f3a',62,52,22,2);
+  /* монтажёр */
+  const bob=hitT>0?1:0;
+  spr(PERS,{H:HAIR[0],S:'#f2c29b',E:'#1b1b1b',C:P.acc,P:'#3b4a6b',B:'#222'},88,45+bob,8);
+  R('#222',87,48+bob,1,3);R('#222',95,48+bob,1,3);R('#222',88,45+bob,7,1);
+  if(hitT>0)R('#f2c29b',84+(fr%2)*2,52,2,2);
+  /* табличка канала */
+  R(P.ink,104,26,52,32);R(P.card,106,28,48,28);
+  R('#e62117',108,31,16,11);for(let c=0;c<4;c++)R('#fff',114+c,33+c,1,7-2*c);
+  R(P.line,128,32,22,2);R(P.line,128,36,16,2);
+  const nx=TIER[t+1],r2=nx?Math.min(1,(g.s-TIER[t][0])/(nx[0]-TIER[t][0])):1;
+  R(P.ink,107,46,38,6);R(P.line,108,47,36,4);R(P.acc,108,47,Math.floor(36*r2),4);
+  const mc=MEDAL[t];R(mc,148,44,4,8);R(mc,147,45,6,6);R('#fff',148,45,1,1);
+  if(t>=3&&fr%8<4){R('#FFD23F',150,38,1,3);R('#FFD23F',149,39,3,1)}
+  /* шортсеры */
+  const NK=[];
+  L.forEach((u,i)=>{const ti=u[0],row=Math.floor(i/8),bx=6+(i%8)*19+(row%2?7:0),by=62+row*15,nk=nickFor(ti,u[1]),mil=nk==='m1lstone',y0=by-(ti>0&&(fr+i*3)%8<4?1:0),rgb=['#ff3b6b','#ffd23f','#3bff9d','#3bb8ff','#a46bff'][((fr>>1)+i)%5];
+   spr(PERS,mil?{H:'#4a5a2a',S:'#f2c29b',E:'#1b1b1b',C:'#556b2f',P:'#3b4a2a',B:'#222'}:{H:HAIR[i%4],S:'#f2c29b',E:'#1b1b1b',C:SHIRT[ti]||P.acc,P:'#3b4a6b',B:'#222'},bx,y0,ti>0?8:10);
+   if(mil){R('#6b7d3c',bx+2,y0,3,1);R('#2f3d17',bx+1,y0+6,1,1);R('#2f3d17',bx+4,y0+5,2,1);R('#a89a5b',bx+2,y0+7,1,1);R('#a89a5b',bx+3,y0+5,1,1);R('#d6b84a',bx,y0+6,1,1);R('#d6b84a',bx+6,y0+6,1,1);R('#2f3d17',bx+1,y0+2,5,1)}
+   if(ti===1){R('#8a5a3b',bx-1,by+8,9,2);R('#2a2f3a',bx+1,by+5,5,3);R(((fr+i)%4<2)?'#7CFFB2':'#FFD23F',bx+3,by+5,1,1)}
+   else if(ti===2){R('#222',bx-1,y0+2,1,3);R('#222',bx+7,y0+2,1,3);R('#ff3b6b',bx,y0+5,1,1);
+    R('#8a5a3b',bx-3,by+8,18,2);R(rgb,bx-3,by+10,18,1);
+    R('#161a22',bx-2,by+4,11,4);R(rgb,bx-2,by+4,11,1);R('#2a3350',bx-1,by+5,9,1);
+    R('#161a22',bx+10,by+2,4,8);R(rgb,bx+11,by+3,1,6);R('#ffffff',bx+12,by+3,1,1)}
+   else if(ti===3){R('#8a5a3b',bx-6,by+8,19,2);
+    [bx-5,bx+7].forEach((mx,j)=>{R('#2a2f3a',mx,by+3,5,5);R('#D97757',mx+2,by+4,1,3);R('#D97757',mx+1,by+5,3,1);R('#D97757',mx+1,by+4,1,1);R('#D97757',mx+3,by+4,1,1);R('#D97757',mx+1,by+6,1,1);R('#D97757',mx+3,by+6,1,1);R(((fr+j)%6<3)?'#7CFFB2':'#2a2f3a',mx,by+3,1,1)})}
+   NK.push([nk,(bx+3.5)/160*100,(by-6)/H*100])});
+  nicks(NK);
+  if(!L.length){R(P.ink,60,80,40,1)}
+ }
+ /* --- такт --- */
+ function tick(){
+  const now=Date.now(),dt=Math.min(60,(now-last)/1000);last=now;fr++;if(hitT>0)hitT--;if(flash>0)flash--;
+  const cp=cps();let r=null;if(cp>0){r=work(cp*dt)}
+  const vis=typeof AI!=='undefined'&&AI===4&&!document.hidden;
+  if(r&&r.k&&vis&&now-lastFx>700){lastFx=now;flash=4;pop('+'+gf(r.co),20+Math.random()*14,22)}
+  if(now-lastSave>3000){save();lastSave=now}
+  if(vis){ui();draw()}
+ }
+ /* --- офлайн-прогресс --- */
+ if(reb)note('Игру перебалансировали: теперь она сложнее, прогресс начат заново.');
+ {const el_=(Date.now()-g.ts)/1000,cp=cps();if(el_>30&&cp>0){const r=work(cp*Math.min(el_,14400)*.5);if(r.k>0)note('Пока тебя не было, шортсеры смонтировали '+r.k+' '+pl(r.k,'ролик','ролика','роликов')+' и принесли '+gf(r.co)+' монет.')}}
+ ui();draw();last=Date.now();setInterval(tick,100);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
+})();
 </script></body></html>
